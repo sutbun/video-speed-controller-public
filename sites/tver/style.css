@@ -1,0 +1,133 @@
+/* TVer 再生速度コントローラー - スタイル
+ *
+ * 設置パターンは toolbarManager.js の2段構えに対応して2種類:
+ *   1. .tver-sc-in-bar   … .vjs-control-bar (操作バー) の中に、他の
+ *      再生ボタンと横並びで設置された状態。高さは操作バーに委ねる
+ *      (操作バー自体がflexなので、ボタン群と同じ行に自然に並ぶ)。
+ *   2. .tver-sc-floating … 操作バーが見つからなかった場合のフォールバック。
+ *      プレーヤーコンテナに直接浮かせる。位置は「右上」ではなく、
+ *      一般的なプレーヤーの操作バーの高さ(下端付近)に合わせてある。
+ */
+
+.tver-sc-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* カーソルが動画上にあるとき(かつ静止していないとき)だけ表示する */
+.tver-sc-container.tver-sc-visible {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* --- パターン1: 操作バー内設置 --- */
+.tver-sc-container.tver-sc-in-bar {
+  height: 100%;
+  /* 操作バーがflexの場合、他の固定幅ボタンの後の余ったスペースを
+     使って右側へ寄せる。既に挿入位置(フルスクリーン等の手前)で
+     右寄りにはなっているが、念のための保険。 */
+  margin-left: auto;
+}
+
+/* --- パターン2: フローティング(フォールバック) --- */
+.tver-sc-container.tver-sc-floating {
+  position: absolute;
+  right: 8px;
+  /* 右上ではなく、一般的な操作バーの高さ分だけ下端から浮かせる。
+     実際の操作バーの高さがこれと異なる場合は、下の値を調整してほしい。 */
+  bottom: 50px;
+  z-index: 2147483000;
+}
+
+/* --- ボタン本体 --- */
+.tver-sc-btn-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.tver-sc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3em;
+  height: 3em;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity 0.15s ease;
+}
+
+.tver-sc-btn:hover,
+.tver-sc-btn:focus-visible {
+  opacity: 1;
+}
+
+.tver-sc-btn svg {
+  width: 1.4em;
+  height: 1.4em;
+  pointer-events: none;
+}
+
+/* --- チップ (ボタンの子要素にせず、ボタンの左隣に常時表示) ---
+   ボタンが表示されている間(= 親の .tver-sc-container.tver-sc-visible が
+   表示中)は、ホバーの有無に関わらず現在速度のチップを表示し続ける。
+   透明度はオプション画面の設定(tooltipOpacity)に従い、JS側で
+   要素のインラインstyle(opacity)として都度反映される。以下の値は
+   JS未反映時のフォールバック。文字表記は横書きのまま「x1.50」形式。 */
+.tver-sc-tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 6px);
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+  writing-mode: horizontal-tb;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* --- 音量チップ (volumeControl.js) ---
+   ボタンを除くプレーヤー上でのホイール操作(音量変更)・ホイールクリック
+   (ミュート切り替え)の間だけ表示する。位置はボタンに依存せず、プレーヤー
+   全体を基準にした固定座標(X:中央、Y:全体の高さの3/10)。見た目は速度
+   チップ(.tver-sc-tooltip)に合わせている。
+   透明度は「表示/非表示(class)」と「設定による強さ(CSS変数)」を分けて
+   持たせることで、JS側でのインラインopacity指定がクラスによる非表示を
+   上書きしてしまう競合を避けている。実際の透明度はvolumeControl.jsが
+   都度 --tver-sc-volume-opacity に反映する。以下の値はJS未反映時の
+   フォールバック。 */
+.tver-sc-volume-chip {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+
+.tver-sc-volume-chip.tver-sc-visible {
+  opacity: var(--tver-sc-volume-opacity, 0.85);
+}

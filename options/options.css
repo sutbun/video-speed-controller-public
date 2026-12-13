@@ -1,0 +1,230 @@
+body {
+  width: 336px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 12px 6px;
+  background: #101014;
+  color: #f1f1f1;
+  color-scheme: dark;
+  font: 13px/1.35 -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic',
+    Meiryo, Roboto, Arial, sans-serif;
+}
+
+#toolbar:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  margin-bottom: 8px;
+}
+
+#site-switch {
+  display: grid;
+  flex: 1 0 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+}
+
+#site-switch button {
+  min-width: 0;
+  padding: 5px 3px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+#toolbar > .check-control {
+  margin-left: auto;
+}
+
+button {
+  border: 1px solid #3d3d42;
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 5px 9px;
+  background: #1f1f24;
+}
+
+#site-switch button[aria-pressed='true'],
+button[type='submit'] {
+  background: #5b8ac9;
+  border-color: #5b8ac9;
+  color: #101014;
+  font-weight: 600;
+}
+
+#settings {
+  display: grid;
+}
+
+#settings form {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+}
+
+/* The tallest form sets the popup height for every site. */
+#settings form[hidden] {
+  visibility: hidden;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+input[type='number'] {
+  width: 100%;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 4px 6px;
+  border: 1px solid #3d3d42;
+  border-radius: 4px;
+  background: #1f1f24;
+  color: inherit;
+  font: inherit;
+}
+
+input[type='number']::-webkit-inner-spin-button {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.check-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.reverse-wheel {
+  grid-column: 1 / -1;
+  min-height: 20px;
+}
+
+input[type='checkbox'],
+input[type='range'] {
+  margin: 0;
+  accent-color: #5b8ac9;
+}
+
+input[type='range'] {
+  width: 100%;
+  height: 20px;
+}
+
+.value-badge {
+  color: #8fb4de;
+  font-variant-numeric: tabular-nums;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.auto-save-enabled .form-footer button {
+  display: none;
+}
+
+.status {
+  color: #8fb4de;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+#backup-tools {
+  margin: 0 0 9px;
+  padding: 7px 0;
+  border-top: 1px solid #303036;
+  border-bottom: 1px solid #303036;
+}
+
+.backup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.backup-actions button {
+  padding: 6px 4px;
+  font-size: 12px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+#backup-status {
+  min-height: 0;
+  margin: 5px 0 0;
+  color: #8fb4de;
+  font-size: 11px;
+}
+
+#backup-status:empty {
+  display: none;
+}
+
+.primary-fields .pitch-control {
+  grid-column: 1 / -1;
+  min-height: 24px;
+  padding-top: 2px;
+}
+
+.advanced-settings {
+  margin-top: 10px;
+  border-top: 1px solid #303036;
+  padding-top: 7px;
+}
+
+.advanced-settings summary {
+  color: #aeb4bf;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+  font-weight: 600;
+  list-style-position: inside;
+}
+
+.advanced-settings[open] summary {
+  margin-bottom: 9px;
+}
+
+.advanced-fields {
+  padding-bottom: 2px;
+}
+
+.advanced-fields input[type='range'] {
+  min-width: 0;
+}
+
+.advanced-fields [data-setting='positionX'],
+.advanced-fields [data-setting='positionY'] {
+  grid-column: 1 / -1;
+}
+
+.advanced-fields [data-setting='positionX'] input,
+.advanced-fields [data-setting='positionY'] input {
+  accent-color: #5b8ac9;
+}
+
+#settings form .reverse-wheel {
+  grid-column: 1 / -1;
+}

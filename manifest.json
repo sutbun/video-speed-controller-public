@@ -1,0 +1,126 @@
+{
+  "manifest_version": 3,
+  "name": "動画再生速度コントローラー",
+  "version": "1.7.1",
+  "description": "TVer、YouTube、Netflix、ABEMA、Bilibiliの再生速度と音程を調整し、設定をバックアップ・復元できます。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "動画再生速度コントローラーの設定",
+    "default_popup": "options/options.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://tver.jp/*",
+    "https://www.youtube.com/*",
+    "https://www.netflix.com/*",
+    "https://abema.tv/*",
+    "https://www.bilibili.com/*",
+    "https://bilibili.com/*",
+    "https://player.bilibili.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tver.jp/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "sites/tver/style.css"
+      ],
+      "js": [
+        "shared/settings.js",
+        "shared/pitchControl.js",
+        "sites/tver/utils/tverDom.js",
+        "sites/tver/core/featureButton.js",
+        "sites/tver/core/featureRegistry.js",
+        "sites/tver/core/toolbarManager.js",
+        "sites/tver/core/priorityGuard.js",
+        "sites/tver/features/speedControl.js",
+        "sites/tver/features/volumeControl.js",
+        "shared/startSite.js",
+        "sites/tver/main.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "sites/youtube/style.css"
+      ],
+      "js": [
+        "shared/settings.js",
+        "shared/pitchControl.js",
+        "sites/youtube/utils/youtubeDom.js",
+        "sites/youtube/core/featureButton.js",
+        "sites/youtube/core/featureRegistry.js",
+        "sites/youtube/core/toolbarManager.js",
+        "sites/youtube/core/priorityGuard.js",
+        "sites/youtube/features/speedControl.js",
+        "shared/startSite.js",
+        "sites/youtube/main.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "sites/netflix/style.css"
+      ],
+      "js": [
+        "shared/settings.js",
+        "shared/pitchControl.js",
+        "shared/startSite.js",
+        "sites/netflix/main.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://abema.tv/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "shared/videoOverlay.css"
+      ],
+      "js": [
+        "shared/settings.js",
+        "shared/pitchControl.js",
+        "shared/startSite.js",
+        "shared/videoOverlaySite.js",
+        "sites/abema/main.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/*",
+        "https://bilibili.com/*",
+        "https://player.bilibili.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "shared/videoOverlay.css"
+      ],
+      "js": [
+        "shared/settings.js",
+        "shared/pitchControl.js",
+        "shared/startSite.js",
+        "shared/videoOverlaySite.js",
+        "sites/bilibili/main.js"
+      ]
+    }
+  ]
+}

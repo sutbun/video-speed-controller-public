@@ -1,0 +1,85 @@
+.netflix-sc-overlay {
+  position: fixed;
+  z-index: 2147483647;
+  right: 24px;
+  bottom: 132px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.netflix-sc-overlay.is-visible,
+.netflix-sc-overlay:has(.netflix-sc-speed:focus-visible) {
+  opacity: 1;
+}
+
+.netflix-sc-overlay.is-visible > .netflix-sc-speed {
+  pointer-events: auto;
+}
+
+.netflix-sc-speed {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity 100ms ease, background-color 150ms ease;
+}
+
+.netflix-sc-speed:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.netflix-sc-speed svg {
+  width: 32px;
+  height: 34px;
+  filter: drop-shadow(0 1px 2px #000);
+  pointer-events: none;
+}
+
+.netflix-sc-speed:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.netflix-sc-tooltip,
+.netflix-sc-volume-chip {
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: rgba(28, 28, 28, 0.9);
+  color: #fff;
+  font: 500 13px/1.25 Roboto, Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.netflix-sc-tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+
+.netflix-sc-volume-chip {
+  position: fixed;
+  z-index: 2147483647;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 7px 12px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.netflix-sc-volume-chip.is-visible {
+  opacity: var(--netflix-sc-volume-opacity);
+}

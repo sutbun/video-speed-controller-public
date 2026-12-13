@@ -1,0 +1,12 @@
+{
+  "name": "video-speed-controller",
+  "private": true,
+  "version": "1.7.1",
+  "description": "Local checks for the browser extension",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

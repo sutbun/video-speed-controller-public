@@ -1,0 +1,66 @@
+.vsc-overlay {
+  position: fixed;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.vsc-overlay.is-visible,
+.vsc-overlay:has(.vsc-speed-button:focus-visible) {
+  opacity: 1;
+}
+
+.vsc-overlay.is-visible > .vsc-speed-button,
+.vsc-overlay:has(.vsc-speed-button:focus-visible) > .vsc-speed-button {
+  pointer-events: auto;
+}
+
+.vsc-speed-button {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.72);
+  cursor: pointer;
+  opacity: 0.9;
+  pointer-events: none;
+  transition: opacity 100ms ease, background-color 150ms ease;
+}
+
+.vsc-speed-button:hover {
+  opacity: 1;
+  background: rgba(20, 20, 20, 0.92);
+}
+
+.vsc-speed-button svg {
+  width: 32px;
+  height: 34px;
+  filter: drop-shadow(0 1px 2px #000);
+  pointer-events: none;
+}
+
+.vsc-speed-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.vsc-speed-tooltip {
+  order: -1;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: rgba(20, 20, 20, 0.88);
+  color: #fff;
+  font: 600 13px/1.25 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 2px #000;
+}

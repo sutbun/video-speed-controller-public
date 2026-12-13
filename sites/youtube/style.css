@@ -1,0 +1,94 @@
+.enhancer-yt-container {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* ボタン本体とツールチップを包むラッパー。
+   ツールチップの絶対配置はこのラッパーを基準にする(理由は下記参照)。 */
+.enhancer-yt-btn-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* YouTube本体のCSSに
+     .ytp-chrome-controls .ytp-button { display: inline-block; width: 48px;
+       height: 100%; padding: 0 2px; overflow: hidden; ... }
+   という指定があり、クラスの数(詳細度)がこちらの .enhancer-yt-btn 単体より
+   高いため、display/width/height/padding を指定してもそのままでは
+   上書きできず、結果としてボタンが期待通りのサイズ・中央揃えにならない
+   (アイコンが小さく・ずれて見える)原因になっていた。
+   レイアウトに関わるこの4つのプロパティだけは !important で確実に
+   こちら側の指定を効かせるようにしている。 */
+.enhancer-yt-btn {
+  display: flex !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity 0.1s ease, background-color 0.15s ease;
+}
+
+/* ミニマルな円形ホバーハイライト(YouTube本体の設定ボタン等にある
+   四角いフォーカスリングよりも柔らかい見た目にするため円形にしている)。 */
+.enhancer-yt-btn:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.enhancer-yt-btn svg {
+  width: 32px;
+  height: 34px;
+  display: block;
+}
+
+/* ツールチップは意図的に enhancer-yt-btn(実際の<button>要素) の子には
+   しておらず、enhancer-yt-btn-wrap の中で兄弟要素にしている。
+   YouTube側の実際のCSSで
+     .ytp-chrome-controls .ytp-button { ...; overflow: hidden }
+   が指定されており、このボタンには .ytp-button クラスも付与しているため、
+   ツールチップをボタンの子要素にすると「ボタンの外側上部」に飛び出す表示が
+   常にクリップされてホバーしても一切見えなくなってしまう
+   (これが実際に発生していた「ホバーしても全く表示されない」不具合の原因)。
+   ラッパー要素(.ytp-button クラスを持たない)を基準に絶対配置することで
+   overflow: hidden の影響を受けないようにしている。 */
+.enhancer-yt-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(28, 28, 28, 0.9);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'YouTube Noto', Roboto, Arial, sans-serif;
+  padding: 4px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease-in-out;
+}
+
+/* 表示条件は2通り:
+   1. .is-visible … JS側(ホイール/クリック直後、または onMouseEnter が
+      うまく発火した場合のホバー)が付与する
+   2. :hover      … ラッパー要素への実際のホバーはブラウザが管理する
+      ネイティブな疑似クラスであり、他の拡張機能のJSイベント横取りの
+      影響を一切受けない。他拡張機能とのイベント競合でJSの
+      mouseenter/mouseleaveが届かない場合でも、ここが最後の砦になる。 */
+.enhancer-yt-tooltip.is-visible,
+.enhancer-yt-btn-wrap:hover .enhancer-yt-tooltip {
+  opacity: 1;
+}
