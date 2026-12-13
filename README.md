@@ -75,6 +75,7 @@ ABEMA・Bilibiliでは、オーバーレイの表示位置、自動非表示時�
 ## 開発
 
 Node.js 20以降が必要です。
+本拡張機能はManifest V3対応のChromium系ブラウザを対象としています。Chrome 88以降がManifest V3の基本対応目安ですが、古いバージョンでの全機能の動作は保証しません。最新の安定版Chromeでの利用を推奨します。Braveなど他のChromium系ブラウザでは、バージョンや環境によって動作が異なる場合があります。
 
 ```sh
 npm test
@@ -84,6 +85,7 @@ npm test
 
 ## ライセンス
 
-現時点ではライセンス未確定です。`LICENSE-MIT-DRAFT` はレビュー用のMIT案であり、現時点で利用・再配布の許諾を与えるものではありません。公開前に著作権者・アイコン等の素材の権利と依存物の条件を確認し、明示承認後に正式なLICENSEへ置き換えてください。
+このプロジェクトは [MIT License](LICENSE) のもとで公開されています。
+著作権表示およびライセンス本文を保持する条件で、商用利用・改変・再配布が可能です。
 
-[SECURITY.md](SECURITY.md) · [OSS-PUBLICATION-CHECKLIST.md](OSS-PUBLICATION-CHECKLIST.md)
+[Privacy](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [OSS-PUBLICATION-CHECKLIST.md](OSS-PUBLICATION-CHECKLIST.md)
